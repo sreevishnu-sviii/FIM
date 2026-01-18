@@ -1,0 +1,14 @@
+🛡️ File Integrity Monitor (FIM) with Automated Response📌 OverviewFIM is a lightweight, automated security tool designed to simulate a Security Operations Center (SOC) workflow.It calculates SHA-256 hashes of files in a target directory to create a "safe baseline." It then continuously monitors for changes. When an unauthorized modification, creation, or deletion is detected, the system triggers an automated incident response workflow by creating a ticket in Jira and sending a high-priority Email alert to the administrator.🚀 Key FeaturesReal-Time Monitoring: Continuous scanning of file integrity using SHA-256 hashing.Visual Threat Triage: Color-coded console output for instant analysis:🟢 Green: New File Created🟡 Yellow: File Modified🔴 Red: File Deleted (Critical)Dual-Channel Alerting:Jira Integration: Automatically creates a task/incident ticket with file details.Email Notifications: Sends an immediate SMTP email alert to the admin, ensuring critical events (like file deletion) are never missed.Secure Configuration: Uses environment variables to protect API keys and credentials.🛠️ InstallationClone the repository:git clone [https://github.com/sreevishnu-sviii/FIM.git](https://github.com/yourusername/FIM.git)
+cd FIM
+Install dependencies:pip install -r requirements.txt
+(Note: If you don't have a requirements file, install the libraries manually: pip install requests python-dotenv)⚙️ Configuration (Important!)This project uses Environment Variables to keep sensitive credentials (like API keys and passwords) secure. You must set these up before running the tool.Create the .env file:Duplicate the example template:cp .env.example .env
+Or manually create a file named .env in the project root.Edit your .env file:Open the file and add your specific credentials. Do not share this file on GitHub.# --- Jira Configuration ---
+JIRA_SERVER_URL=[https://your-domain.atlassian.net](https://your-domain.atlassian.net)
+JIRA_EMAIL=your-jira-email@example.com
+JIRA_API_TOKEN=your_jira_api_token_here
+
+# --- Email Alert Configuration ---
+SENDER_EMAIL=your-email@gmail.com
+SENDER_PASSWORD=your-app-password-here
+Note: For Gmail, you must use an App Password, not your regular login password.🏃 UsageRun the script using Python:python fim.py
+The tool will immediately begin monitoring the ./data folder (or whichever folder is configured in the script).Baseline: It calculates the initial hashes of all existing files.Monitor: Try creating, modifying, or deleting a file in the target folder.Alert: Watch the console for color-coded alerts and check your Jira Dashboard and Email Inbox for the automated reports.⚠️ DisclaimerThis tool is for educational purposes only. It is designed to demonstrate the concepts of Integrity Monitoring and SOAR (Security Orchestration, Automation, and Response).Created by [Your Name]
